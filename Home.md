@@ -1,12 +1,15 @@
 TEAMS
+
 Planning/Simulation
 - Multi-vehicle coordination (System Mission 1)
 - strategic deployment (System Mission 2)
 - Vehicle Challenges
+
 Platform 
 - Navigation - managing waypoints, avoid nofly zones
 - mission supervision/diagnostics - GCS, handoffs etc.
 - flight stability - how to fly, tune controllers, modeling 
+
 Payload
 - Trap localization and descent control 
 - Manipulator and trap hardware
