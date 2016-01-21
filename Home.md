@@ -1,7 +1,23 @@
+TEAMS
+Planning/Simulation
+- Multi-vehicle coordination (System Mission 1)
+- strategic deployment (System Mission 2)
+- Vehicle Challenges
+Platform 
+- Navigation - managing waypoints, avoid nofly zones
+- mission supervision/diagnostics - GCS, handoffs etc.
+- flight stability - how to fly, tune controllers, modeling 
+Payload
+- Trap localization and descent control 
+- Manipulator and trap hardware
+
+planning/software team
+Platform how to fly and stay in the air - hardware
+Payload operating payload
+
 # Requirements
 
 Pick up trap and carry trap safely
-- regardless of orientation
 - confirmation of trap retrieval
 - device to hold trap
 - UAV attach self to trap (specification - hook on trap)
@@ -13,6 +29,7 @@ Locate trap precisely
  - (specification - fiduciary markers to facilitate)
 
 Release trap
+- ensure trap is upright
 
 Fly 
 - with and without payload
@@ -21,10 +38,9 @@ Fly
 
 Subdivide area into zones to place traps
 - find safe landing spots (Specification - ML to determine what is safe)
-- good trap locations, where are the mosquitos
+- good trap locations
 - decision support for trap location selection
   - (Specification - with learning to autonomously select locations)
-  - where do the mosquitos live
 - communication to efficiently cover the area
 
 Ground control station
@@ -38,8 +54,6 @@ System monitoring for status
 Failsafe for inevitable software failure
 - Graceful UAV failure - hardware
 - Graceful software failure and recovery during flight
-- Method to avoid vehicle loss from rapid vehicle drop (Specification - parachute for safe landing in extreme failure)
-  - rapid drop
 
 Automatic return to home in error cases
 - out of range for battery level
@@ -52,21 +66,16 @@ Security for trap/quad system (Keep people from messing with it)
 (Specification - REALLY SICK FLAME DETAILING)
 
 Environmental hardening
-- Fly in the rain/water (light rain)
-- Trees and branches - hanging obstructions
 - Different levels of ambient light (may get transferred sensors)
 - Wind gusts
 
 Perform Safe flight - Sensors
 - wind
-- weather
 - Trap should not impede sensor and hardware performance
 - with and without trap
   - how does trap pickup affect flight characteristics
-- fine sensing for smaller but deadly obstacles
-- actually avoid the obstacle
-- avoid certain areas based on a priori observations
-- Environment map/satellite to determine how to reach locations
+- actually avoid the obstacle, aka No fly zones
+- Process provided map and plan paths
 - Program no fly zones
 
 Deployment Guidelines
@@ -74,20 +83,14 @@ Deployment Guidelines
 - Local flying regulations (e.g., FAA)
 
 Takeoff/Landing
-- avoid landing under canopy
 - with and without the payload
 - identify safe landing zone
 
-Record location of traps and where has quad been before
+Record where has quad been before
 - don't waste battery covering previously covered areas
-
-Separate trips for scouting area and deploying traps
 
 Safety around propellers
 - keep propellers safe in spite of hitting something (specification - prop guards)
-
-Detect moving vs still water
-- (Specification - drop something in and see what happens)
 
 Override for manual control
 
@@ -103,3 +106,35 @@ Actions and intentions at waypoints
   - alert human
 - prioritize actions (batt low -> fly home immediately)
 - manual override for all autonomous actions
+
+REQUIREMENTS NOT NEEDED
+Subdivide area into zones to place traps
+   - Trap location specification - where do the mosquitos live 
+
+Pickup trap
+- regardless of orientation
+
+Perform Safe flight - Sensors
+- weather
+- fine sensing for smaller but deadly obstacles
+- avoid certain areas based on a priori observations
+- Environment map/satellite to determine how to reach locations
+
+Environmental Hardening
+- Fly in the rain/water (light rain)
+- Trees and branches - hanging obstructions
+
+Failsafe for inevitable software failure
+- Method to avoid vehicle loss from rapid vehicle drop (Specification - parachute for safe landing in extreme failure)
+  - rapid drop
+
+Detect moving vs still water
+- (Specification - drop something in and see what happens)
+
+Takeoff/Landing
+- avoid landing under canopy
+
+Record location of traps and where has quad been before
+- don't waste battery covering previously covered areas
+
+Separate trips for scouting area and deploying traps
